@@ -366,7 +366,7 @@
 <footer>
   <div class="wrap">
     <div><b>Sentinel Swarm</b> · CSC2052 project, Faculty of Science, University of Peradeniya</div>
-    <div>Built by <a href="https://meshannawod.github.io/">Meshan Nawod</a> and team · <a href="https://github.com/MeshanNawod/smart-attendance-management-system_v_3">Source on GitHub</a></div>
+    <div>Built by <a href="https://meshannawod.github.io/">Meshan Nawod</a> and team · <a href="https://github.com/MeshanNawod/smart-attendance-management-system_v_3">Source on GitHub</a><span id="visits" hidden></span></div>
   </div>
 </footer>
 
@@ -425,6 +425,17 @@ function open(src) { lbimg.src = src; lb.showModal(); }
 document.getElementById("frame").onclick = () => open(document.getElementById("shot").src);
 document.querySelectorAll(".gallery figure").forEach(f => f.onclick = () => open(f.dataset.full));
 lb.onclick = () => lb.close();
+</script>
+<script>
+// Visit counter (Abacus, abacus.jasoncameron.dev): one count per browser session, only on the published site
+(()=>{
+  if(location.hostname!=='meshannawod.github.io')return;
+  const id='counted-sentinel-swarm';let seen=false;try{seen=!!sessionStorage.getItem(id)}catch{}
+  fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/meshannawod.github.io/sentinel-swarm').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(!Number.isFinite(d.value))throw 0;
+    try{sessionStorage.setItem(id,'1')}catch{}
+    const v=document.getElementById('visits');v.textContent=' · '+d.value.toLocaleString('en')+(d.value===1?' visit':' visits')+' since 27 Dec 2026';v.hidden=false}).catch(()=>{});
+})();
 </script>
 </body>
 </html>
